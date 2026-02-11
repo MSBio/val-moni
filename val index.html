@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Surprise 💖</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ff6a88, #ff99ac);
+        background-size: 400% 400%;
+        animation: gradientBG 10s ease infinite;
+        position: relative;
+    }
+
+    @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .container {
+        text-align: center;
+        padding: 20px;
+        z-index: 2;
+    }
+
+    .message {
+        font-size: 2rem;
+        color: white;
+        line-height: 1.5;
+        text-shadow: 0 0 15px rgba(255,255,255,0.8);
+        margin-bottom: 30px;
+        animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    #yesBtn {
+        background: #ff3e6c;
+        color: white;
+        box-shadow: 0 0 15px rgba(255, 62, 108, 0.7);
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background: #fff;
+        color: #ff3e6c;
+        position: absolute;
+    }
+
+    .loveMessage {
+        position: absolute;
+        font-size: 3rem;
+        color: white;
+        text-align: center;
+        display: none;
+        animation: pop 1s ease forwards;
+        text-shadow: 0 0 20px rgba(255,255,255,0.9);
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0); opacity: 0; }
+        100% { transform: scale(1.2); opacity: 1; }
+    }
+
+    .heart, .petal {
+        position: absolute;
+        font-size: 20px;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    @media(max-width:600px){
+        .message { font-size: 1.5rem; }
+        .loveMessage { font-size: 2rem; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="message">
+        Hey Hubby 💕 <br>
+        Will you be my Valentine forever and ever <br>
+        and make that best cup of tea everyday? ☕❤️
+    </div>
+    <div class="buttons">
+        <button id="yesBtn">YES ❤️</button>
+        <button id="noBtn">NO 😜</button>
+    </div>
+</div>
+
+<div class="loveMessage" id="loveMessage">
+    Great! I Love You! 💖
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const loveMessage = document.getElementById("loveMessage");
+
+    function moveNoButton() {
+        const maxX = window.innerWidth - noBtn.offsetWidth;
+        const maxY = window.innerHeight - noBtn.offsetHeight;
+        const randomX = Math.floor(Math.random() * maxX);
+        const randomY = Math.floor(Math.random() * maxY);
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        moveNoButton();
+    });
+
+    yesBtn.addEventListener("click", () => {
+        loveMessage.style.display = "block";
+        createHearts();
+        createPetals();
+    });
+
+    function createHearts() {
+        for(let i=0;i<30;i++){
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random()*100 + "vw";
+            heart.style.animationDuration = (Math.random()*3+2)+"s";
+            heart.style.fontSize = (Math.random()*20+20)+"px";
+            document.body.appendChild(heart);
+
+            setTimeout(()=> heart.remove(),5000);
+        }
+    }
+
+    function createPetals() {
+        for(let i=0;i<30;i++){
+            const petal = document.createElement("div");
+            petal.classList.add("petal");
+            petal.innerHTML = "🌸";
+            petal.style.left = Math.random()*100 + "vw";
+            petal.style.animationDuration = (Math.random()*3+3)+"s";
+            petal.style.fontSize = (Math.random()*20+15)+"px";
+            document.body.appendChild(petal);
+
+            setTimeout(()=> petal.remove(),6000);
+        }
+    }
+
+    moveNoButton();
+</script>
+
+</body>
+</html>
